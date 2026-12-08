@@ -33,7 +33,11 @@ def transcribe_chunk_whisper(chunk_path: str) -> str:
 
     model = load_model()  
 
-    result = model.transcribe(chunk_path, task="transcribe")  
+    audio = AudioSegment.from_wav(chunk_path)
+    if len(audio) == 0:
+        raise RuntimeError(f"Cannot transcribe empty audio chunk: {chunk_path}")
+
+    result = model.transcribe(chunk_path, task="transcribe", fp16=False)
     return result["text"]  
 
 
